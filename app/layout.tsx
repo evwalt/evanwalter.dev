@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Geist_Mono, Noto_Sans } from 'next/font/google';
+import { Schibsted_Grotesk, Source_Code_Pro } from 'next/font/google';
 import './globals.css';
 
 import { ThemeProvider } from '@/components/theme-provider';
@@ -7,13 +7,15 @@ import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { Container } from '@/components/container';
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+// Schibsted Grotesk was drawn for a news publisher: plain enough for long reading, with enough
+// character in the headings that the site does not look like a starter template.
+const schibstedGrotesk = Schibsted_Grotesk({
+  variable: '--font-schibsted-grotesk',
   subsets: ['latin'],
 });
 
-const notoSans = Noto_Sans({
-  variable: '--font-noto-sans',
+const sourceCodePro = Source_Code_Pro({
+  variable: '--font-source-code-pro',
   subsets: ['latin'],
 });
 
@@ -30,7 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${geistMono.variable} ${notoSans.variable} antialiased`}>
+      <body className={`${sourceCodePro.variable} ${schibstedGrotesk.variable} antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
