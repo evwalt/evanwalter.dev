@@ -12,7 +12,7 @@ I built [MCP Guardrail Gateway](https://github.com/evwalt/mcp-guardrail-gateway)
 
 Each attack is tested twice: once with the gateway off, asserting the exploit succeeds, and once with it on, asserting it is blocked. A green suite therefore means the attack was real and the fix works. The tests run offline with a deterministic mock model, including a "compromised" mock that obeys the injection. That is the point: the model does what the attacker asks, and the gateway still refuses.
 
-Four vectors are covered: cross-tenant reads (BOLA/IDOR), indirect prompt injection, SSRF to the cloud metadata endpoint, and secret exfiltration. CI runs the red-team suite as a merge gate alongside Semgrep, Gitleaks, and pip-audit.
+Five vectors are covered: cross-tenant reads (BOLA/IDOR), indirect prompt injection, SSRF to the cloud metadata endpoint, secret exfiltration, and scope escalation, where a token limited to one tool calls another. CI runs the red-team suite as a merge gate alongside Semgrep, Gitleaks, and pip-audit.
 
 ## What I found
 
