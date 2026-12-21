@@ -15,6 +15,12 @@ export function SiteFooter() {
           >
             Home
           </Link>
+          <Link
+            href="/writing"
+            className="text-muted-foreground hover:text-primary py-1 transition-colors"
+          >
+            Writing
+          </Link>
           <ExternalLink
             href="https://github.com/evwalt"
             className="text-muted-foreground hover:text-primary py-1 transition-colors"
