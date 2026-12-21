@@ -9,7 +9,10 @@ export default function AboutPage() {
       <section className="space-y-4">
         <h2 className="text-xl font-medium">Background</h2>
         <p>
-          {`I’m a software engineer with a frontend focus, working across React, TypeScript, and modern web tooling, with experience spanning full-stack development and internal product work.`}
+          {`I’m a software engineer working across full-stack and AI applications, with experience in internal product work.`}
+        </p>
+        <p>
+          {`I started in electrical engineering, where I learned to trace a problem through the system until I understood what needed to change. I take the same approach to software.`}
         </p>
         <p>
           {`Much of my work has been on internal tools and early-stage systems—places where requirements are fuzzy, constraints matter, and design decisions need to hold up under change.`}

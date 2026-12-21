@@ -1,82 +1,107 @@
 import Link from 'next/link';
 
+const projects: {
+  name: string;
+  principle: string;
+  description: string;
+  stack: string[];
+  href: string;
+  writeUp?: string;
+}[] = [
+  {
+    name: 'Genawatt Saver',
+    principle: 'Ship to real users',
+    description:
+      "I launched Genawatt Saver two weeks after signing the client's contract, and it helps California electricity customers switch to better rate plans.",
+    stack: ['TypeScript', 'Next.js', 'Microsoft Graph', 'Stripe'],
+    href: 'https://genawatt.com',
+  },
+  {
+    name: 'MCP Guardrail Gateway',
+    principle: 'Enforce limits in code',
+    description:
+      'A prompt is only a request. MCP Guardrail Gateway demonstrates five attacks on an AI agent: all five succeed without guardrails, and the gateway blocks every one.',
+    stack: ['Python', 'MCP', 'SQLite'],
+    href: 'https://github.com/evwalt/mcp-guardrail-gateway',
+    writeUp: '/writing/mcp-guardrail-gateway-findings',
+  },
+  {
+    name: 'feeder-powerflow-lab',
+    principle: 'Verify against an independent source',
+    description:
+      'feeder-powerflow-lab compares its power grid simulation with published IEEE results before I trust its solar study.',
+    stack: ['Python', 'OpenDSS'],
+    href: 'https://github.com/evwalt/feeder-powerflow-lab',
+  },
+  {
+    name: 'vuln-triage-lab',
+    principle: 'Treat model output as untrusted input',
+    description:
+      'In vuln-triage-lab, fixed rules rank the security findings, and each AI-drafted triage note must pass two validation checks before use.',
+    stack: ['Python', 'Trivy', 'SQLite'],
+    href: 'https://github.com/evwalt/vuln-triage-lab',
+  },
+  {
+    name: 'filing-season-perf-lab',
+    principle: 'Test the outcome under load',
+    description:
+      'filing-season-perf-lab simulates peak season on a tax-filing service, and then confirms that the service saved every filing it acknowledged.',
+    stack: ['C#', 'ASP.NET Core', 'k6', 'JMeter'],
+    href: 'https://github.com/evwalt/filing-season-perf-lab',
+  },
+  {
+    name: 'licensing-workflow-api',
+    principle: 'Record every decision',
+    description:
+      'licensing-workflow-api moves a license application from draft to decision and logs who changed each status, when, and why.',
+    stack: ['C#', 'ASP.NET Core', 'T-SQL', 'Azure'],
+    href: 'https://github.com/evwalt/licensing-workflow-api',
+  },
+];
+
 export default function HomePage() {
   return (
     <main className="space-y-10">
       <section className="space-y-3">
         <h1 className="text-4xl font-semibold tracking-tight">Evan Walter</h1>
         <h2 className="text-3xl font-semibold tracking-tight">
-          Full-Stack Software &amp; Product Security Engineer
+          Software Engineer, Full-Stack and AI
         </h2>
         <p className="text-muted-foreground text-lg">
-          {`I build secure, production-grade AI systems, developer tools, and full-stack cloud applications. I focus on the seams where AI agents and real systems meet the things that break them: access control, untrusted input, and secrets.`}
+          {`I have 5+ years of experience shipping full-stack and AI applications, including software for Navy clinical systems serving 30,000+ users and an on-device AI application that cut a 10-hour vendor risk review to 10 minutes. I'm looking for a full-time engineering role where I can own problems like these from start to finish.`}
         </p>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold">Projects</h2>
-        <div className="rounded-lg border p-5">
-          <div className="flex items-center gap-2">
-            <h3 className="font-medium">MCP Guardrail Gateway</h3>
-            <span className="text-muted-foreground rounded-full border px-2 py-0.5 text-xs">
-              Open source
-            </span>
+        <h2 className="text-xl font-semibold">How I build with AI</h2>
+        <p className="text-muted-foreground">
+          Coding agents write much of my code now. My job is to decide what to build, set the
+          limits, and prove that it works. These projects show how:
+        </p>
+        {projects.map((project) => (
+          <div key={project.name} className="rounded-lg border p-5">
+            <h3 className="font-medium">{project.principle}</h3>
+            <p className="text-muted-foreground mt-2 text-sm">{project.description}</p>
+            <p className="text-muted-foreground mt-2 font-mono text-xs">
+              {project.stack.join(' · ')}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noreferrer"
+                className="text-primary underline"
+              >
+                {project.name}
+              </a>
+              {project.writeUp && (
+                <Link href={project.writeUp} className="text-primary underline">
+                  Read the write-up
+                </Link>
+              )}
+            </div>
           </div>
-          <p className="text-muted-foreground mt-2 text-sm">
-            {`A deterministic security layer that wraps an LLM agent's tool calls: JWT session binding against cross-tenant access, SSRF defense, and secret/PII redaction, with a red-team suite mapped to the OWASP Top 10 for LLMs and SAST/SCA/secret-scanning CI.`}
-          </p>
-          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-            <a
-              href="https://github.com/evwalt/mcp-guardrail-gateway"
-              target="_blank"
-              rel="noreferrer"
-              className="text-primary underline"
-            >
-              github.com/evwalt/mcp-guardrail-gateway
-            </a>
-            <Link href="/writing/mcp-guardrail-gateway-findings" className="text-primary underline">
-              Read the write-up
-            </Link>
-          </div>
-        </div>
-        <div className="rounded-lg border p-5">
-          <div className="flex items-center gap-2">
-            <h3 className="font-medium">RLS Guard</h3>
-            <span className="text-muted-foreground rounded-full border px-2 py-0.5 text-xs">
-              Active
-            </span>
-          </div>
-          <p className="text-muted-foreground mt-2 text-sm">
-            {`A developer security tool that audits Supabase/Postgres databases for broken access control (missing or misconfigured Row-Level Security) and generates ready-to-run remediation SQL, with detection running entirely client-side.`}
-          </p>
-          <a
-            href="https://rls-guard.evanwalter.dev"
-            target="_blank"
-            rel="noreferrer"
-            className="text-primary mt-3 inline-block text-sm underline"
-          >
-            rls-guard.evanwalter.dev
-          </a>
-        </div>
-        <div className="rounded-lg border p-5">
-          <div className="flex items-center gap-2">
-            <h3 className="font-medium">GenaWatt</h3>
-            <span className="text-muted-foreground rounded-full border px-2 py-0.5 text-xs">
-              Client project
-            </span>
-          </div>
-          <p className="text-muted-foreground mt-2 text-sm">
-            {`A client-commissioned web app that lets California electricity customers upload an SDG&E bill, see if they're overpaying, and pay to be moved to a better rate plan. OAuth-scoped SharePoint uploads, server-side Stripe pricing, and a signature-verified payment webhook.`}
-          </p>
-          <a
-            href="https://genawatt.com"
-            target="_blank"
-            rel="noreferrer"
-            className="text-primary mt-3 inline-block text-sm underline"
-          >
-            genawatt.com
-          </a>
-        </div>
+        ))}
       </section>
 
       {/* <section className="grid gap-4 sm:grid-cols-3"> */}

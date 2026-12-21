@@ -22,7 +22,7 @@ const sourceCodePro = Source_Code_Pro({
 export const metadata: Metadata = {
   title: 'Evan Walter',
   description:
-    'Evan Walter builds software products, currently RLS Guard, a Postgres Row-Level Security auditing tool, and brings production engineering experience across React, TypeScript, and full-stack systems.',
+    'Software engineer with 5+ years of experience shipping full-stack and AI applications.',
 };
 
 export default function RootLayout({
