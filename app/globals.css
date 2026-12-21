@@ -44,45 +44,41 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/* A light companion to Harbor Night: the same navy and steel blue, darkened for contrast. */
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0.005 285.823);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0.005 285.823);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.21 0.006 285.885);
-  --primary-foreground: oklch(0.985 0 0);
-  /* --primary: oklch(0.58 0.08 200); */
-  /* --primary-foreground: oklch(0.985 0 0); */
-  --primary: oklch(0.58 0.08 200);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.21 0.006 285.885);
-  --destructive: oklch(0.577 0.245 27.325);
-  /* --border: oklch(0.92 0.004 286.32); */
-  --border: oklch(0.88 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  /* --ring: oklch(0.705 0.015 286.067); */
-  --ring: oklch(0.58 0.08 200);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-primary: oklch(0.21 0.006 285.885);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.705 0.015 286.067);
+  --background: #f7f7fb;
+  --foreground: #24263a;
+  --card: #ffffff;
+  --card-foreground: #24263a;
+  --popover: #ffffff;
+  --popover-foreground: #24263a;
+  --primary: #2f6191;
+  --primary-foreground: #ffffff;
+  --secondary: #ebecf4;
+  --secondary-foreground: #24263a;
+  --muted: #ebecf4;
+  --muted-foreground: #585c75;
+  --accent: #e0e4f3;
+  --accent-foreground: #24263a;
+  --destructive: #b03a4c;
+  --border: #d0d2e0;
+  --input: #d0d2e0;
+  --ring: #2f6191;
+  --chart-1: #2f6191;
+  --chart-2: #4f7a2c;
+  --chart-3: #8a6516;
+  --chart-4: #7d528b;
+  --chart-5: #b03a4c;
+  --sidebar: #efeff6;
+  --sidebar-foreground: #24263a;
+  --sidebar-primary: #2f6191;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e0e4f3;
+  --sidebar-accent-foreground: #24263a;
+  --sidebar-border: #d0d2e0;
+  --sidebar-ring: #2f6191;
+  --prose-code: #7a5a24;
 }
 
 /* Harbor Night, matching the Neovim, tmux, and Claude Code themes in evwalt/dotfiles. */
@@ -118,26 +114,27 @@
   --sidebar-accent-foreground: #c0c6d6;
   --sidebar-border: #33344f;
   --sidebar-ring: #7fa9d1;
+  --prose-code: #cdbda2;
 }
 
-/* Unlayered, so that articles override the typography plugin's own dark grays. */
-.dark .prose {
-  --tw-prose-invert-body: var(--foreground);
-  --tw-prose-invert-headings: var(--foreground);
-  --tw-prose-invert-lead: var(--muted-foreground);
-  --tw-prose-invert-links: var(--primary);
-  --tw-prose-invert-bold: var(--foreground);
-  --tw-prose-invert-counters: var(--muted-foreground);
-  --tw-prose-invert-bullets: var(--muted-foreground);
-  --tw-prose-invert-hr: var(--border);
-  --tw-prose-invert-quotes: var(--foreground);
-  --tw-prose-invert-quote-borders: var(--border);
-  --tw-prose-invert-captions: var(--muted-foreground);
-  --tw-prose-invert-code: #cdbda2;
-  --tw-prose-invert-pre-code: var(--foreground);
-  --tw-prose-invert-pre-bg: var(--card);
-  --tw-prose-invert-th-borders: var(--border);
-  --tw-prose-invert-td-borders: var(--border);
+/* Unlayered, so that articles override the typography plugin's own grays. */
+.prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--muted-foreground);
+  --tw-prose-links: var(--primary);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--muted-foreground);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--border);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-code: var(--prose-code);
+  --tw-prose-pre-code: var(--foreground);
+  --tw-prose-pre-bg: var(--card);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
 }
 
 @layer base {
@@ -146,5 +143,21 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* A solid outline, since the default half-opacity ring is too faint against either background. */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
