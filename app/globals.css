@@ -85,45 +85,59 @@
   --sidebar-ring: oklch(0.705 0.015 286.067);
 }
 
+/* Harbor Night, matching the Neovim, tmux, and Claude Code themes in evwalt/dotfiles. */
 .dark {
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.92 0.004 286.32);
-  --primary-foreground: oklch(0.21 0.006 285.885);
-  --primary: oklch(0.68 0.09 200);
-  --primary-foreground: oklch(0.21 0.006 285.885);
-  /* --primary: oklch(0.68 0.09 200); */
-  /* --primary-foreground: oklch(0.21 0.006 285.885); */
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground: oklch(0.985 0 0);
-  /* --accent: oklch(0.68 0.09 200); */
-  /* --accent-foreground: oklch(0.21 0.006 285.885); */
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  /* --ring: oklch(0.552 0.016 285.938); */
-  --ring: oklch(0.68 0.09 200);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.552 0.016 285.938);
+  --background: #0c0c16;
+  --foreground: #c0c6d6;
+  --card: #151626;
+  --card-foreground: #c0c6d6;
+  --popover: #151626;
+  --popover-foreground: #c0c6d6;
+  --primary: #7fa9d1;
+  --primary-foreground: #0c0c16;
+  --secondary: #24252f;
+  --secondary-foreground: #c0c6d6;
+  --muted: #24252f;
+  --muted-foreground: #979aa8;
+  --accent: #252a48;
+  --accent-foreground: #c0c6d6;
+  --destructive: #e08592;
+  --border: #33344f;
+  --input: #33344f;
+  --ring: #7fa9d1;
+  --chart-1: #7fa9d1;
+  --chart-2: #acd38a;
+  --chart-3: #dbbd84;
+  --chart-4: #b996c4;
+  --chart-5: #e08592;
+  --sidebar: #09090f;
+  --sidebar-foreground: #c0c6d6;
+  --sidebar-primary: #7fa9d1;
+  --sidebar-primary-foreground: #0c0c16;
+  --sidebar-accent: #252a48;
+  --sidebar-accent-foreground: #c0c6d6;
+  --sidebar-border: #33344f;
+  --sidebar-ring: #7fa9d1;
+}
+
+/* Unlayered, so that articles override the typography plugin's own dark grays. */
+.dark .prose {
+  --tw-prose-invert-body: var(--foreground);
+  --tw-prose-invert-headings: var(--foreground);
+  --tw-prose-invert-lead: var(--muted-foreground);
+  --tw-prose-invert-links: var(--primary);
+  --tw-prose-invert-bold: var(--foreground);
+  --tw-prose-invert-counters: var(--muted-foreground);
+  --tw-prose-invert-bullets: var(--muted-foreground);
+  --tw-prose-invert-hr: var(--border);
+  --tw-prose-invert-quotes: var(--foreground);
+  --tw-prose-invert-quote-borders: var(--border);
+  --tw-prose-invert-captions: var(--muted-foreground);
+  --tw-prose-invert-code: #cdbda2;
+  --tw-prose-invert-pre-code: var(--foreground);
+  --tw-prose-invert-pre-bg: var(--card);
+  --tw-prose-invert-th-borders: var(--border);
+  --tw-prose-invert-td-borders: var(--border);
 }
 
 @layer base {
