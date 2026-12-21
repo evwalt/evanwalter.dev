@@ -12,7 +12,7 @@ const nav = [
 export function SiteHeader() {
   return (
     <header className="border-b">
-      <Container className="flex h-14 items-center justify-between">
+      <Container className="flex h-14 items-center justify-between gap-2">
         <Link
           href="/"
           className="hover:text-primary font-semibold tracking-tight whitespace-nowrap"
@@ -58,7 +58,9 @@ export function SiteHeader() {
           {/*     </Link> */}
           {/*   ))} */}
           {/* </nav> */}
-          <ModeToggle />
+          <div className="-mr-2 sm:mr-0">
+            <ModeToggle />
+          </div>
         </div>
       </Container>
     </header>
