@@ -10,9 +10,9 @@ const projects: {
 }[] = [
   {
     name: 'Genawatt Saver',
-    principle: 'Ship quickly',
+    principle: 'Ship to real users',
     description:
-      'Genawatt Saver, a client app for finding a better electricity rate plan, went live two weeks after I signed the contract.',
+      "I launched Genawatt Saver two weeks after signing the client's contract, and it helps California electricity customers switch to better rate plans.",
     stack: ['TypeScript', 'Next.js', 'Microsoft Graph', 'Stripe'],
     href: 'https://genawatt.com',
   },
