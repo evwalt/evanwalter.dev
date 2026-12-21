@@ -31,8 +31,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${sourceCodePro.variable} ${schibstedGrotesk.variable} antialiased`}>
+    <html
+      lang="en"
+      className={`${sourceCodePro.variable} ${schibstedGrotesk.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="antialiased">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <div className="flex min-h-dvh flex-col">
             <SiteHeader />
