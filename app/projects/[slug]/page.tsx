@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
@@ -79,6 +80,15 @@ const projects = [
   },
 ] as const;
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  return { title: projects.find((p) => p.slug === slug)?.title };
+}
+
 export default async function ProjectDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
 
@@ -86,7 +96,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   if (!project) return notFound();
 
   return (
-    <main className="space-y-10">
+    <div className="space-y-10">
       <Link
         href="/projects"
         className="hover:text-primary text-muted-foreground mb-3 inline-block text-sm underline underline-offset-4"
@@ -127,6 +137,6 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         <h2 className="text-lg font-semibold">What I’d improve</h2>
         <p className="text-muted-foreground">{project.improvements}</p>
       </section>
-    </main>
+    </div>
   );
 }

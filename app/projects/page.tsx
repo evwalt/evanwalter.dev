@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 
 const projects = [
@@ -18,6 +19,8 @@ const projects = [
     blurb: 'A space for exploration—learning, prototypes, and ideas still forming.',
   },
 ];
+
+export const metadata: Metadata = { title: 'Projects' };
 
 export default function ProjectsPage() {
   return (

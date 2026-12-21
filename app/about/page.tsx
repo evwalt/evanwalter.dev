@@ -1,6 +1,9 @@
+import type { Metadata } from 'next';
+export const metadata: Metadata = { title: 'About' };
+
 export default function AboutPage() {
   return (
-    <main className="space-y-10">
+    <div className="space-y-10">
       <header className="space-y-2">
         <h1 className="text-3xl font-semibold tracking-tight">About</h1>
         <p className="text-muted-foreground">Context that doesn’t belong in a case study.</p>
@@ -62,6 +65,6 @@ export default function AboutPage() {
           {`I do my best work in environments with real constraints, open discussion of tradeoffs, and shared ownership of systems.`}
         </p>
       </section>
-    </main>
+    </div>
   );
 }

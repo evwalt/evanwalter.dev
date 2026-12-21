@@ -30,7 +30,7 @@ export default async function WritingPostPage({ params }: { params: Promise<{ sl
   if (!post) return notFound();
 
   return (
-    <main className="space-y-8">
+    <div className="space-y-8">
       <div className="space-y-2">
         <Link
           href="/writing"
@@ -39,7 +39,9 @@ export default async function WritingPostPage({ params }: { params: Promise<{ sl
           ← Writing
         </Link>
         <h1 className="text-3xl font-semibold tracking-tight">{post.title}</h1>
-        <p className="text-muted-foreground text-sm">{post.date}</p>
+        <p className="text-muted-foreground text-sm">
+          <time dateTime={post.date}>{post.date}</time>
+        </p>
       </div>
 
       {/* Trusted content: Markdown files committed to this repo. */}
@@ -47,6 +49,6 @@ export default async function WritingPostPage({ params }: { params: Promise<{ sl
         className="prose prose-neutral dark:prose-invert prose-code:before:content-none prose-code:after:content-none max-w-none"
         dangerouslySetInnerHTML={{ __html: post.html }}
       />
-    </main>
+    </div>
   );
 }

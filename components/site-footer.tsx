@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Container } from '@/components/container';
+import { ExternalLink } from '@/components/external-link';
 
 export function SiteFooter() {
   return (
@@ -7,27 +8,26 @@ export function SiteFooter() {
       <Container className="flex flex-col gap-3 py-8 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-muted-foreground text-sm">© {new Date().getFullYear()} Evan Walter</p>
 
-        <div className="flex items-center gap-4 text-sm">
-          <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">
+        <nav aria-label="Footer" className="flex items-center gap-4 text-sm">
+          <Link
+            href="/"
+            className="text-muted-foreground hover:text-primary py-1 transition-colors"
+          >
             Home
           </Link>
-          <a
+          <ExternalLink
             href="https://github.com/evwalt"
-            target="_blank"
-            rel="noreferrer"
-            className="text-muted-foreground hover:text-primary transition-colors"
+            className="text-muted-foreground hover:text-primary py-1 transition-colors"
           >
             GitHub
-          </a>
-          <a
+          </ExternalLink>
+          <ExternalLink
             href="https://www.linkedin.com/in/evanwalterdev"
-            target="_blank"
-            rel="noreferrer"
-            className="text-muted-foreground hover:text-primary transition-colors"
+            className="text-muted-foreground hover:text-primary py-1 transition-colors"
           >
             LinkedIn
-          </a>
-        </div>
+          </ExternalLink>
+        </nav>
       </Container>
     </footer>
   );

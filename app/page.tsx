@@ -1,5 +1,7 @@
 import Link from 'next/link';
 
+import { ExternalLink } from '@/components/external-link';
+
 const projects: {
   name: string;
   principle: string;
@@ -26,6 +28,14 @@ const projects: {
     writeUp: '/writing/mcp-guardrail-gateway-findings',
   },
   {
+    name: 'Licensing Workflow API',
+    principle: 'Record every decision',
+    description:
+      'Licensing Workflow API moves a license application from draft to decision and logs who changed each status, when, and why.',
+    stack: ['C#', 'ASP.NET Core', 'T-SQL', 'Azure'],
+    href: 'https://github.com/evwalt/licensing-workflow-api',
+  },
+  {
     name: 'Feeder Power Flow Lab',
     principle: 'Verify against an independent source',
     description:
@@ -49,19 +59,11 @@ const projects: {
     stack: ['C#', 'ASP.NET Core', 'k6', 'JMeter'],
     href: 'https://github.com/evwalt/filing-season-perf-lab',
   },
-  {
-    name: 'Licensing Workflow API',
-    principle: 'Record every decision',
-    description:
-      'Licensing Workflow API moves a license application from draft to decision and logs who changed each status, when, and why.',
-    stack: ['C#', 'ASP.NET Core', 'T-SQL', 'Azure'],
-    href: 'https://github.com/evwalt/licensing-workflow-api',
-  },
 ];
 
 export default function HomePage() {
   return (
-    <main className="space-y-10">
+    <div className="space-y-10">
       <section className="space-y-3">
         <h1 className="text-4xl font-semibold tracking-tight">Evan Walter</h1>
         <h2 className="text-3xl font-semibold tracking-tight">
@@ -74,29 +76,25 @@ export default function HomePage() {
 
       <section className="space-y-4">
         <h2 className="text-xl font-semibold">How I build with AI</h2>
-        <p className="text-muted-foreground">
+        <p className="text-muted-foreground text-lg">
           Coding agents write much of my code now. My job is to decide what to build, set the
           limits, and prove that it works. These projects show how:
         </p>
         {projects.map((project) => (
           <div key={project.name} className="rounded-lg border p-5">
-            <h3 className="font-medium">{project.principle}</h3>
-            <p className="text-muted-foreground mt-2 text-sm">{project.description}</p>
-            <p className="text-muted-foreground mt-2 font-mono text-xs">
+            <h3 className="text-lg font-medium">{project.principle}</h3>
+            <p className="text-muted-foreground mt-2">{project.description}</p>
+            <p className="text-muted-foreground mt-3 font-mono text-sm">
               {project.stack.join(' · ')}
             </p>
-            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-              <a
-                href={project.href}
-                target="_blank"
-                rel="noreferrer"
-                className="text-primary underline"
-              >
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+              <ExternalLink href={project.href} className="text-primary underline">
                 {project.name}
-              </a>
+              </ExternalLink>
               {project.writeUp && (
                 <Link href={project.writeUp} className="text-primary underline">
                   Read the write-up
+                  <span className="sr-only"> on {project.name}</span>
                 </Link>
               )}
             </div>
@@ -133,6 +131,6 @@ export default function HomePage() {
       {/*     </div> */}
       {/*   </Link> */}
       {/* </section> */}
-    </main>
+    </div>
   );
 }

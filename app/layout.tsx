@@ -20,7 +20,7 @@ const sourceCodePro = Source_Code_Pro({
 });
 
 export const metadata: Metadata = {
-  title: 'Evan Walter',
+  title: { default: 'Evan Walter', template: '%s | Evan Walter' },
   description:
     'Software engineer with 5+ years of experience shipping full-stack and AI applications.',
 };
@@ -39,9 +39,15 @@ export default function RootLayout({
       <body className="antialiased">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <div className="flex min-h-dvh flex-col">
+            <a
+              href="#main"
+              className="bg-background text-primary sr-only z-50 rounded-md border px-4 py-2 underline focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+            >
+              Skip to main content
+            </a>
             <SiteHeader />
 
-            <main className="flex-1 py-10">
+            <main id="main" tabIndex={-1} className="flex-1 py-10 outline-none">
               <Container>{children}</Container>
             </main>
 

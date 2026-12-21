@@ -16,6 +16,18 @@ export type WritingPost = {
   html: string;
 };
 
+// Wide tables and code scroll inside their own box on small screens, and the box takes keyboard
+// focus so that it can be scrolled without a mouse.
+function makeScrollable(html: string): string {
+  return html
+    .replaceAll(
+      '<table>',
+      '<div class="overflow-x-auto" role="region" aria-label="Table" tabindex="0"><table>',
+    )
+    .replaceAll('</table>', '</table></div>')
+    .replaceAll('<pre>', '<pre role="region" aria-label="Code" tabindex="0">');
+}
+
 function readPost(file: string): WritingPost {
   const { data, content } = matter(fs.readFileSync(path.join(POSTS_DIR, file), 'utf8'));
   for (const key of ['title', 'description', 'date']) {
@@ -28,7 +40,7 @@ function readPost(file: string): WritingPost {
     description: data.description,
     date: data.date,
     unlisted: data.unlisted === true,
-    html: marked.parse(content, { async: false }),
+    html: makeScrollable(marked.parse(content, { async: false })),
   };
 }
 

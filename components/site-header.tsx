@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Container } from '@/components/container';
+import { ExternalLink } from '@/components/external-link';
 import { ModeToggle } from '@/components/mode-toggle';
 
 const nav = [
@@ -19,43 +20,39 @@ export function SiteHeader() {
           Evan Walter
         </Link>
 
-        <div className="flex items-center gap-3 sm:gap-5">
-          <div className="flex items-center gap-3 text-sm sm:gap-4">
+        <div className="flex items-center gap-1 sm:gap-5">
+          <nav aria-label="Main" className="flex items-center gap-2 text-sm sm:gap-4">
             <Link
               href="/"
-              className="text-muted-foreground hover:text-primary hidden transition-colors sm:inline"
+              className="text-muted-foreground hover:text-primary hidden py-1 transition-colors sm:inline"
             >
               Home
             </Link>
             <Link
               href="/writing"
-              className="text-muted-foreground hover:text-primary transition-colors"
+              className="text-muted-foreground hover:text-primary py-1 transition-colors"
             >
               Writing
             </Link>
-            <a
+            <ExternalLink
               href="https://github.com/evwalt"
-              target="_blank"
-              rel="noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
+              className="text-muted-foreground hover:text-primary py-1 transition-colors"
             >
               GitHub
-            </a>
-            <a
+            </ExternalLink>
+            <ExternalLink
               href="https://www.linkedin.com/in/evanwalterdev"
-              target="_blank"
-              rel="noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
+              className="text-muted-foreground hover:text-primary py-1 transition-colors"
             >
               LinkedIn
-            </a>
-          </div>
+            </ExternalLink>
+          </nav>
           {/* <nav className="flex items-center gap-4 text-sm"> */}
           {/*   {nav.map((item) => ( */}
           {/*     <Link */}
           {/*       key={item.href} */}
           {/*       href={item.href} */}
-          {/*       className="text-muted-foreground hover:text-primary transition-colors" */}
+          {/*       className="text-muted-foreground hover:text-primary py-1 transition-colors" */}
           {/*     > */}
           {/*       {item.label} */}
           {/*     </Link> */}
