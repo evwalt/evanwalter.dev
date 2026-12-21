@@ -10,9 +10,9 @@ const projects: {
 }[] = [
   {
     name: 'Genawatt Saver',
-    principle: 'Ship to real users',
+    principle: 'Ship quickly',
     description:
-      "I launched Genawatt Saver two weeks after signing the client's contract, and it helps California electricity customers switch to better rate plans.",
+      'Genawatt Saver, a client app for finding a better electricity rate plan, went live two weeks after I signed the contract.',
     stack: ['TypeScript', 'Next.js', 'Microsoft Graph', 'Stripe'],
     href: 'https://genawatt.com',
   },
@@ -26,34 +26,34 @@ const projects: {
     writeUp: '/writing/mcp-guardrail-gateway-findings',
   },
   {
-    name: 'feeder-powerflow-lab',
+    name: 'Feeder Power Flow Lab',
     principle: 'Verify against an independent source',
     description:
-      'feeder-powerflow-lab compares its power grid simulation with published IEEE results before I trust its solar study.',
+      'Feeder Power Flow Lab compares its power grid simulation with published IEEE results before I trust its solar study.',
     stack: ['Python', 'OpenDSS'],
     href: 'https://github.com/evwalt/feeder-powerflow-lab',
   },
   {
-    name: 'vuln-triage-lab',
+    name: 'Vulnerability Triage Lab',
     principle: 'Treat model output as untrusted input',
     description:
-      'In vuln-triage-lab, fixed rules rank the security findings, and each AI-drafted triage note must pass two validation checks before use.',
+      'In Vulnerability Triage Lab, fixed rules rank the security findings, and each AI-drafted triage note must pass two validation checks before use.',
     stack: ['Python', 'Trivy', 'SQLite'],
     href: 'https://github.com/evwalt/vuln-triage-lab',
   },
   {
-    name: 'filing-season-perf-lab',
+    name: 'Filing Season Performance Lab',
     principle: 'Test the outcome under load',
     description:
-      'filing-season-perf-lab simulates peak season on a tax-filing service, and then confirms that the service saved every filing it acknowledged.',
+      'Filing Season Performance Lab simulates peak season on a tax-filing service, and then confirms that the service saved every filing it acknowledged.',
     stack: ['C#', 'ASP.NET Core', 'k6', 'JMeter'],
     href: 'https://github.com/evwalt/filing-season-perf-lab',
   },
   {
-    name: 'licensing-workflow-api',
+    name: 'Licensing Workflow API',
     principle: 'Record every decision',
     description:
-      'licensing-workflow-api moves a license application from draft to decision and logs who changed each status, when, and why.',
+      'Licensing Workflow API moves a license application from draft to decision and logs who changed each status, when, and why.',
     stack: ['C#', 'ASP.NET Core', 'T-SQL', 'Azure'],
     href: 'https://github.com/evwalt/licensing-workflow-api',
   },
