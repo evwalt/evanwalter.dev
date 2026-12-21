@@ -1,5 +1,5 @@
 ---
-title: Prompt guardrails are requests. Put the security below the model.
+title: Prompt guardrails are requests. Enforce security below the model.
 description: 'What held up when I red-teamed an LLM agent''s tool calls: session binding, resolving SSRF checks, and deterministic tests where a compromised model still gets blocked.'
 date: '2026-11-19'
 ---
