@@ -10,9 +10,9 @@ const projects: {
 }[] = [
   {
     name: 'Genawatt Saver',
-    principle: 'Ship to real users',
+    principle: 'Architect for business outcomes',
     description:
-      "I launched Genawatt Saver two weeks after signing the client's contract, and it helps California electricity customers switch to better rate plans.",
+      "I translated a client's business requirements into a production application that helps California electricity customers switch to better rate plans, launching within two weeks of contract signing.",
     stack: ['TypeScript', 'Next.js', 'Microsoft Graph', 'Stripe'],
     href: 'https://genawatt.com',
   },
