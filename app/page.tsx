@@ -74,6 +74,20 @@ export default function HomePage() {
         </p>
       </section>
 
+      <section className="bg-card space-y-2 rounded-lg border p-5">
+        <h2 className="text-lg font-semibold">AI Security Research Showcase</h2>
+        <p className="text-muted-foreground">
+          Interactive demonstrations of security operations, agent guardrails, vulnerability triage,
+          and emerging AI security research.
+        </p>
+        <Link
+          href="/ai-security"
+          className="text-primary inline-block font-medium underline underline-offset-4"
+        >
+          Explore the research and demonstrations
+        </Link>
+      </section>
+
       <section className="space-y-4">
         <h2 className="text-xl font-semibold">How I build with AI</h2>
         <p className="text-muted-foreground text-lg">
